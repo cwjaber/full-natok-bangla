@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ovijan | YT Film | নাটকবাড়ি</title>
+<meta name="description" content="The Ovijan — সেরা বাংলা ফিল্ম দেখুন HD মানে বিনামূল্যে">
+<meta property="og:title" content="The Ovijan | Basar | Sunerah | Rehan | Malaika">
+<meta property="og:image" content="https://youtube-natok-watch.pages.dev/thumb.jpg">
+<meta property="og:description" content="সেরা বাংলা ফিল্ম এখন লাইভ!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #FFD700;
+  --crimson: #E63946;
+  --dark: #0F1419;
+  --dark2: #1A1F2E;
+  --light: #F5F5F5;
+  --gray: #B0B0B0;
+  --accent: #FF6B6B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, var(--dark) 0%, #1a0f1f 100%);
+  color: var(--light);
+  font-family: 'Hind Siliguri', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ══ POPUP ══ */
+#popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#popup-box {
+  background: linear-gradient(145deg, var(--dark2), #251a35);
+  border: 2px solid var(--gold);
+  border-radius: 25px;
+  padding: 0;
+  max-width: 480px;
+  width: 90%;
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(255,215,0,0.25), 0 20px 60px rgba(0,0,0,0.8);
+  animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.7) translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.popup-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+}
+
+.popup-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.popup-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.big-play {
+  width: 80px;
+  height: 80px;
+  background: var(--crimson);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: 0 0 40px rgba(230,57,70,0.8);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 40px rgba(230,57,70,0.8); }
+  50% { box-shadow: 0 0 60px rgba(230,57,70,1); }
+}
+
+.popup-body {
+  padding: 30px 32px;
+  text-align: center;
+}
+
+.popup-badge {
+  display: inline-block;
+  background: var(--crimson);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 25px;
+  margin-bottom: 16px;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.popup-title {
+  font-family: 'Tiro Bangla', serif;
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  text-shadow: 0 0 30px rgba(255,215,0,0.3);
+}
+
+.popup-cast {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.popup-cast b {
+  color: var(--light);
+}
+
+/* Countdown ring */
+.countdown-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+}
+
+.countdown-wrap svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.countdown-wrap svg circle {
+  fill: none;
+  stroke-width: 6;
+}
+
+.countdown-wrap svg .track {
+  stroke: rgba(255,215,0,0.15);
+}
+
+.countdown-wrap svg .progress {
+  stroke: var(--gold);
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear;
+  filter: drop-shadow(0 0 8px rgba(255,215,0,0.8));
+}
+
+#count-number {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(255,215,0,0.6);
+}
+
+#count-label {
+  font-size: 12px;
+  color: var(--gray);
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+#skip-btn {
+  background: linear-gradient(135deg, var(--crimson), #d63031);
+  color: #fff;
+  border: none;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 32px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(230,57,70,0.4);
+}
+
+#skip-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(230,57,70,0.6);
+}
+
+/* ══ HEADER ══ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(15,20,25,0.95), transparent);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,215,0,0.1);
+}
+
+.logo {
+  font-family: 'Tiro Bangla', serif;
+  font-size: 24px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* ══ HERO ══ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 40px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+  background-image: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8)), url('https://youtube-natok-watch.pages.dev/thumb.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  filter: brightness(0.5);
+  z-index: -1;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 700px;
+  z-index: 10;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(230,57,70,0.15);
+  border: 1px solid rgba(230,57,70,0.4);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 8px 18px;
+  border-radius: 25px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.hero-tag span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero h1 {
+  font-family: 'Tiro Bangla', serif;
+  font-size: clamp(36px, 8vw, 64px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--light);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-style: italic;
+  text-shadow: 0 0 40px rgba(255,215,0,0.4);
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 36px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cast-info {
+  margin-bottom: 32px;
+  padding: 20px;
+  background: rgba(255,255,255,0.05);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+}
+
+.cast-label {
+  font-size: 12px;
+  color: var(--gray);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cast-names {
+  font-size: 15px;
+  color: var(--light);
+  font-weight: 600;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 15px 40px;
+  border-radius: 12px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--crimson), #d63031);
+  color: #fff;
+  box-shadow: 0 6px 25px rgba(230,57,70,0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(230,57,70,0.6);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,215,0,0.1);
+  transform: translateY(-3px);
+}
+
+.quality-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,215,0,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid rgba(255,215,0,0.1);
+  padding: 40px 24px 30px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Tiro Bangla', serif;
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.footer-text {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-copy {
+  font-size: 11px;
+  color: rgba(176,176,176,0.5);
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  nav {
+    display: none;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ POPUP ══ -->
+<div id="popup-overlay">
+  <div id="popup-box">
+    <div class="popup-thumb">
+      <img src="https://youtube-natok-watch.pages.dev/thumb.jpg" alt="The Ovijan" loading="lazy">
+      <div class="popup-thumb-overlay">
+        <div class="big-play">▶</div>
+      </div>
+    </div>
+    <div class="popup-body">
+      <div class="popup-badge">🎬 ফিল্ম লোড হচ্ছে</div>
+      <div class="popup-title">The Ovijan</div>
+      <div class="popup-cast">
+        <b>অভিনয়ে:</b> Basar, Sunerah, Rehan, Malaika, Allen<br>
+        <b>চ্যানেল:</b> @cinemawalabd
+      </div>
+
+      <div class="countdown-wrap">
+        <svg viewBox="0 0 100 100" width="120" height="120">
+          <circle class="track" cx="50" cy="50" r="45"/>
+          <circle class="progress" id="ring" cx="50" cy="50" r="45"/>
+        </svg>
+        <div id="count-number">3</div>
+      </div>
+
+      <div id="count-label">সেকেন্ড পরে ফিল্ম শুরু হবে</div>
+      <button id="skip-btn" onclick="doRedirect()">▶ এখনই দেখুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="logo">নাটকবাড়ি</div>
+  <nav>
+    <a href="#">হোম</a>
+    <a href="#">নাটক</a>
+    <a href="#">ফিল্ম</a>
+    <a href="#">সিরিজ</a>
+  </nav>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span></span> লাইভ এখন চলছে
+    </div>
+    <h1>The Ovijan<br><em>YT Film</em></h1>
+    <p class="hero-desc">
+      বাংলাদেশের সেরা ফিল্ম এখন সরাসরি আপনার হাতের মুঠোয়। হাই ডেফিনিশন মানে, বিনামূল্যে!
+    </p>
+    
+    <div class="cast-info">
+      <div class="cast-label">প্রধান অভিনেতা</div>
+      <div class="cast-names">Basar • Sunerah • Rehan • Malaika • Allen</div>
+    </div>
+
+    <div class="hero-buttons">
+      <button class="btn btn-primary" onclick="doRedirect()">▶ ফিল্ম দেখুন</button>
+      <a href="#" class="btn btn-secondary">📋 আরও জানুন</a>
+    </div>
+
+    <div class="quality-badge">
+      ✓ HD 1080p • ১ঘ ৬মি • বাংলা
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">নাটকবাড়ি</div>
+  <div class="footer-text">বাংলা নাটক, ফিল্ম ও সিরিজের সেরা প্ল্যাটফর্ম</div>
+  <div class="footer-links">
+    <a href="#">আমাদের সম্পর্কে</a>
+    <a href="#">যোগাযোগ করুন</a>
+    <a href="#">গোপনীয়তা নীতি</a>
+    <a href="#">DMCA</a>
+  </div>
+  <div class="footer-copy">&copy; ২০২৪ নাটকবাড়ি। সর্বস্বত্ব সংরক্ষিত।</div>
+</footer>
+
+<script>
+const REDIRECT_URL = "https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47";
+const TOTAL = 3;
+const ring = document.getElementById('ring');
+const numEl = document.getElementById('count-number');
+const labelEl = document.getElementById('count-label');
+const overlay = document.getElementById('popup-overlay');
+const CIRCUMF = 2 * Math.PI * 45;
+let current = TOTAL;
+
+function updateRing(val) {
+  ring.style.strokeDashoffset = CIRCUMF * (1 - val / TOTAL);
+  numEl.textContent = val;
+}
+
+function doRedirect() {
+  overlay.style.opacity = '0';
+  overlay.style.transition = 'opacity .3s';
+  setTimeout(() => overlay.style.display = 'none', 300);
+  window.location.href = REDIRECT_URL;
+}
+
+updateRing(TOTAL);
+
+const tick = setInterval(() => {
+  current--;
+  updateRing(current);
+
+  if (current <= 0) {
+    clearInterval(tick);
+    labelEl.textContent = 'রিডাইরেক্ট হচ্ছে...';
+    setTimeout(doRedirect, 600);
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
